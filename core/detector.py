@@ -1,5 +1,5 @@
 import cv2
-from ultralytics import YOLO
+import yaml
 
 # 1. Import SAHI modules
 from sahi import AutoDetectionModel
@@ -9,9 +9,6 @@ from sahi.predict import get_sliced_prediction
 class BirdDetector:
 
     def __init__(self):
-        # We need the underlying YOLO instance to fetch class names
-        self.raw_yolo_model = YOLO("models/yolo11m_ncnn_model")  # Load the NCNN model for class name resolution
-
         # 2. Wrap the YOLO model into a SAHI AutoDetectionModel instance
         self.model = AutoDetectionModel.from_pretrained(
             model_type="ultralytics",
@@ -29,10 +26,13 @@ class BirdDetector:
         self.bird_class_ids = self._resolve_bird_class_ids()
 
     def _resolve_bird_class_ids(self):
-        # Reference the raw_yolo_model to safely fetch names string attributes
-        names = getattr(self.raw_yolo_model, "names", {}) or {}
-        if not names:
+        try:
+            with open("models/yolo11m_ncnn_model/metadata.yaml", encoding="utf-8") as metadata_file:
+                metadata = yaml.safe_load(metadata_file) or {}
+        except (OSError, yaml.YAMLError):
             return {0}
+
+        names = metadata.get("names", {})
 
         bird_ids = {
             class_id

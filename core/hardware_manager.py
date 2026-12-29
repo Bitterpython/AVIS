@@ -87,23 +87,25 @@ if __name__ == "__main__":
     # Test the servos locally with hardware connected.
     hardware = Hardware()
 
-    print("Initializing servo hardware...")
-    hardware._init_pwm(busnum=1)
-
-    print("Moving pan to 30 degrees")
-    hardware.move_servo("pan", 30)
-    time.sleep(1)
-
-    print("Moving pan to 160 degrees")
-    hardware.move_servo("pan", 90)
-    time.sleep(1)
-
-    print("Moving tilt to 10 degrees")
-    hardware.move_servo("tilt", 10)
-    time.sleep(1)
-
-    print("Moving tilt to 45 degrees")
-    hardware.move_servo("tilt", 90)
-    time.sleep(1)
+    #print("Initializing servo hardware...")
+    #hardware._init_pwm(busnum=1)
+#
+    #print("Moving pan to 30 degrees")
+    #hardware.move_servo("pan", 30)
+    #time.sleep(1)
+#
+    #print("Moving pan to 160 degrees")
+    #hardware.move_servo("pan", 90)
+    #time.sleep(1)
+#
+    #print("Moving tilt to 10 degrees")
+    #hardware.move_servo("tilt", 10)
+    #time.sleep(1)
+#
+    #print("Moving tilt to 45 degrees")
+    #hardware.move_servo("tilt", 90)
+    #time.sleep(1)
+    
+    hardware.reset_servos()
 
     print("Hardware test finished.")

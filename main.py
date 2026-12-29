@@ -1,3 +1,7 @@
+from negotiate_5v_5a import negotiate_5v_5a
+
+negotiate_5v_5a()
+
 from core.detector import BirdDetector
 from core.tracker import Tracker
 from core.camera import Camera
@@ -5,12 +9,15 @@ from core.camera import Camera
 from core.visuals import Visuals
 from core.servo import Servo
 from core.hardware_manager import Hardware
+from core.water import Water
+
 
 import cv2
 import time
 
 # frame = cv2.imread("test.png")
 
+water = Water()
 camera = Camera()
 detector = BirdDetector()
 tracker = Tracker()
@@ -33,7 +40,7 @@ while True:
     
     frame_size = detector.resolution
 
-    if frame_count % 30 == 0:
+    if frame_count % 15 == 0:
         birds = detector.detect(frame)
 
     best_bird = tracker.track(birds, frame_size)
@@ -46,18 +53,12 @@ while True:
         angles = servo.calculateAngles(detector.resolution["x"], detector.resolution["y"], best_bird)
         hardware.move_servo("pan", angles["pan"])
         hardware.move_servo("tilt", angles["tilt"])
-        #hardware.shoot()
+        water.shoot()
+        print(best_bird, "", frame_count)
         print(angles)
+        best_bird = None
         #break
         
-    
-    print(best_bird)
     frame_count += 1
-    
-    #cv2.imshow("vogelerkennung", frame)
-    
-    if cv2.waitKey(1) & 0xFF == 27:
-        break
 
 camera.release()
-#cv2.destroyAllWindows()
